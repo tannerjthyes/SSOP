@@ -9,8 +9,8 @@ const recaps = [
         date: "12/1/2026",
         session: 6,
         summary: "Some learned that you have chili w noodles. Mitch buys a house and never hangs w us anymore. Elliot never playing.",
-        quote: "Where is Vince",
-        quoteAuthor: "Everyone",
+        quote: "Brooks has your gummy kicked in yet",
+        quoteAuthor: "N8",
         highlights: [
             "THE FELLAS HAVING A GOOD TIME",
             "Chili",
@@ -26,7 +26,6 @@ const recaps = [
             { title: "Food", text: "Chili w noodles" },
             { title: "Big action", text: "QUADS" },
             { title: "Quote of the night", text: "“Where is Vince”" },
-            { title: "QOTD", text: "“Brooks are you high”" }
         ],
         ledger: [
             { player: "Austin", buyIn: "40", rebuy: "-", chips: "70", total: 30.00 },

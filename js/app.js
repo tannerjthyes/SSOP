@@ -453,7 +453,7 @@ const initChart = () => {
     const filterSelect = document.getElementById('chart-player-filter');
     
     const players = ['Austin', 'Vince', 'Nate', 'Brooks', 'Tanner', 'Grant', 'Owen', 'Carter', 'Blake', 'Mauricio', 'Elliot'];
-    const currentScores = [67.25, -20.00, -110.50, 41.25, -31.25, 117.25, -0.50, -88.50, 45.00, -20.00, -45.00];
+    const currentScores = [67.25, -20.00, -110.50, 41.25, -31.25, 117.25, -0.50, -88.50, 90.00, -20.00, -45.00];
 
     filterSelect.innerHTML = '<option value="all">All Players</option>';
     players.forEach(player => {
@@ -472,7 +472,7 @@ const initChart = () => {
         'Grant':    [0, 50.75, 50.75, 89.50, 104.75, 117.25, 117.25],
         'Owen':     [0, -30.00, 20.00, 20.00, -0.50, -0.50, -0.50],
         'Carter':   [0, 0.00, -12.25, -52.25, -52.25, -48.50, -88.50],
-        'Blake':    [0, 0.00, 0.00, 0.00, 0.00, 0.00, 45.00],
+        'Blake':    [0, 0.00, 0.00, 0.00, 0.00, 0.00, 90.00],
         'Mauricio': [0, 0.00, 0.00, 0.00, 0.00, 0.00, -20.00],
         'Elliot':   [0, 0.00, -40.00, -40.00, -45.00, -45.00, -45.00]
     };

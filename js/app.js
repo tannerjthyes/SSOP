@@ -5,13 +5,12 @@ import { ref, push, onValue, set, off } from "https://www.gstatic.com/firebasejs
 // 1. DYNAMIC RECAP CAROUSEL & LEADERBOARD
 // ==========================================
 const recaps = [
-    const recaps = [
     {
         date: "12/8/2026",
         session: 7,
         summary: "Poker night turned into BJ + Cribbage night. Brooks record fastest time to bust without rebuying might have been beat by the one and only BROOKS! Elliot needs to take Cribbage lessons. Elliot Net after 1 game of cribbage -54.",
         quote: "Skunk",
-        quoteAuthor: "Everyone spectating cribbage",
+        quoteAuthor: "Spectators of Cribbage",
         highlights: [
             "THE FELLAS HAVING A GOOD TIME",
             "Watt Playing",
@@ -62,8 +61,7 @@ const recaps = [
         ],
         notes: [
             { title: "Food", text: "Chili w noodles" },
-            { title: "Big action", text: "QUADS" },
-            { title: "Quote of the night", text: "“Where is Vince”" },
+            { title: "Big action", text: "QUADS" }
         ],
         ledger: [
             { player: "Austin", buyIn: "40", rebuy: "-", chips: "70", total: 30.00 },
@@ -373,7 +371,7 @@ document.getElementById('next-recap').addEventListener('click', () => {
 // 2. AUTOMATED FOOD ORDER
 // ==========================================
 const renderFoodOrder = () => {
-    const currentOrder = ["Mau", "G Mully", "Vince", "N8", "Watt", "Owen", "Brooks", "Thyes"];
+    const currentOrder = ["Mau", "Carter", "Vince", "N8", "Watt", "Owen", "Brooks", "Austin"];
 
     document.getElementById('food-order-list').innerHTML = `
         <li class="flex justify-between items-center p-3 hover:bg-gray-800/30">
@@ -480,6 +478,7 @@ const initRSVP = () => {
 
     bindWeekListener(currentWeekId);
 };
+
 
 // ==========================================
 // 4. ADVANCED CHARTING (BAR & TREND FILTER)

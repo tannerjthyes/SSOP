@@ -5,6 +5,44 @@ import { ref, push, onValue, set, off } from "https://www.gstatic.com/firebasejs
 // 1. DYNAMIC RECAP CAROUSEL & LEADERBOARD
 // ==========================================
 const recaps = [
+    const recaps = [
+    {
+        date: "12/8/2026",
+        session: 7,
+        summary: "Poker night turned into BJ + Cribbage night. Brooks record fastest time to bust without rebuying might have been beat by the one and only BROOKS! Elliot needs to take Cribbage lessons. Elliot Net after 1 game of cribbage -54.",
+        quote: "Skunk",
+        quoteAuthor: "Everyone spectating cribbage",
+        highlights: [
+            "THE FELLAS HAVING A GOOD TIME",
+            "Watt Playing",
+            "Mau playing!",
+            "Mitch Playing!"
+        ],
+        lowlights: [
+            "Elliot’s Cribbage skills"
+        ],
+        notes: [
+            { title: "Food", text: "Papa Johns" },
+            { title: "Big action", text: "Double Double runs" },
+            { title: "Quote of the night", text: "“Where is Vince”" },
+            { title: "Side action", text: "Mau, owen, TT, AT ripping more BJ" }
+        ],
+        ledger: [
+            { player: "Austin", buyIn: "20", rebuy: "-", chips: "39", total: 19.00 },
+            { player: "Vince", buyIn: "0", rebuy: "-", chips: "0", total: 0 },
+            { player: "Nate", buyIn: "0", rebuy: "0", chips: "0", total: 0 },
+            { player: "Brooks", buyIn: "20", rebuy: "13", chips: "0", total: -33.00 },
+            { player: "Watt", buyIn: "20", rebuy: "-", chips: "38", total: 18.00 },
+            { player: "Tanner", buyIn: "20", rebuy: "-", chips: "17.5", total: -2.50 },
+            { player: "Grant", buyIn: "0", rebuy: "-", chips: "0", total: 0 },
+            { player: "Owen", buyIn: "20", rebuy: "-", chips: "17.5", total: -2.50 },
+            { player: "Carter", buyIn: "0", rebuy: "-", chips: "0", total: 0 },
+            { player: "Blake", buyIn: "0", rebuy: "-", chips: "0", total: 0 },
+            { player: "Mitch", buyIn: "20", rebuy: "-", chips: "40", total: 20.00 },
+            { player: "Mauricio", buyIn: "20", rebuy: "20", chips: "3", total: -37.00 },
+            { player: "Elliot", buyIn: "20", rebuy: "-", chips: "38", total: 18.00 }
+        ]
+    },
     {
         date: "12/1/2026",
         session: 6,
@@ -372,6 +410,7 @@ const initRSVP = () => {
     ];
 
     const sessions = [
+        { id: "session-8", label: "Session 8 (12/15)" },
         { id: "session-7", label: "Session 7 (12/08)" },
         { id: "session-6", label: "Session 6 (12/01)" },
         { id: "session-5", label: "Session 5 (11/17)" },
@@ -442,7 +481,6 @@ const initRSVP = () => {
     bindWeekListener(currentWeekId);
 };
 
-
 // ==========================================
 // 4. ADVANCED CHARTING (BAR & TREND FILTER)
 // ==========================================
@@ -452,8 +490,8 @@ const initChart = () => {
     const ctx = document.getElementById('seasonChart').getContext('2d');
     const filterSelect = document.getElementById('chart-player-filter');
     
-    const players = ['Austin', 'Vince', 'Nate', 'Brooks', 'Tanner', 'Grant', 'Owen', 'Carter', 'Blake', 'Mauricio', 'Elliot'];
-    const currentScores = [67.25, -20.00, -110.50, 41.25, -31.25, 117.25, -0.50, -88.50, 90.00, -20.00, -45.00];
+    const players = ['Austin', 'Vince', 'Nate', 'Brooks', 'Watt', 'Tanner', 'Grant', 'Owen', 'Carter', 'Blake', 'Mitch', 'Mauricio', 'Elliot'];
+    const currentScores = [86.25, -20.00, -110.50, 8.25, 18.00, -33.75, 117.25, -3.00, -88.50, 90.00, 20.00, -57.00, -27.00];
 
     filterSelect.innerHTML = '<option value="all">All Players</option>';
     players.forEach(player => {
@@ -464,20 +502,22 @@ const initChart = () => {
     });
 
     const historyData = {
-        'Austin':   [0, 18.25, 36.25, 36.50, 62.25, 37.25, 67.25],
-        'Vince':    [0, -40.00, -30.00, -30.00, -30.00, -30.00, -20.00],
-        'Nate':     [0, -40.00, -10.50, -10.50, -50.50, -50.50, -110.50],
-        'Brooks':   [0, 64.50, 78.25, 68.25, 97.50, 81.25, 41.25],
-        'Tanner':   [0, -23.50, -92.50, -81.50, -86.25, -61.25, -31.25],
-        'Grant':    [0, 50.75, 50.75, 89.50, 104.75, 117.25, 117.25],
-        'Owen':     [0, -30.00, 20.00, 20.00, -0.50, -0.50, -0.50],
-        'Carter':   [0, 0.00, -12.25, -52.25, -52.25, -48.50, -88.50],
-        'Blake':    [0, 0.00, 0.00, 0.00, 0.00, 0.00, 90.00],
-        'Mauricio': [0, 0.00, 0.00, 0.00, 0.00, 0.00, -20.00],
-        'Elliot':   [0, 0.00, -40.00, -40.00, -45.00, -45.00, -45.00]
+        'Austin':   [0, 18.25, 36.25, 36.50, 62.25, 37.25, 67.25, 86.25],
+        'Vince':    [0, -40.00, -30.00, -30.00, -30.00, -30.00, -20.00, -20.00],
+        'Nate':     [0, -40.00, -10.50, -10.50, -50.50, -50.50, -110.50, -110.50],
+        'Brooks':   [0, 64.50, 78.25, 68.25, 97.50, 81.25, 41.25, 8.25],
+        'Watt':     [0, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 18.00],
+        'Tanner':   [0, -23.50, -92.50, -81.50, -86.25, -61.25, -31.25, -33.75],
+        'Grant':    [0, 50.75, 50.75, 89.50, 104.75, 117.25, 117.25, 117.25],
+        'Owen':     [0, -30.00, 20.00, 20.00, -0.50, -0.50, -0.50, -3.00],
+        'Carter':   [0, 0.00, -12.25, -52.25, -52.25, -48.50, -88.50, -88.50],
+        'Blake':    [0, 0.00, 0.00, 0.00, 0.00, 0.00, 90.00, 90.00],
+        'Mitch':    [0, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 20.00],
+        'Mauricio': [0, 0.00, 0.00, 0.00, 0.00, 0.00, -20.00, -57.00],
+        'Elliot':   [0, 0.00, -40.00, -40.00, -45.00, -45.00, -45.00, -27.00]
     };
     
-    const lineColors = ['#39ff14', '#00e5ff', '#ff00ff', '#ffea00', '#ff4e00', '#9d00ff', '#ff8c00', '#00ff7f', '#38bdf8', '#f43f5e', '#ff1493'];
+    const lineColors = ['#39ff14', '#00e5ff', '#ff00ff', '#ffea00', '#a3e635', '#ff4e00', '#9d00ff', '#ff8c00', '#00ff7f', '#38bdf8', '#c084fc', '#f43f5e', '#ff1493'];
 
     const renderChart = () => {
         if (seasonChartInstance) seasonChartInstance.destroy();
@@ -526,7 +566,7 @@ const initChart = () => {
             seasonChartInstance = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: ['Start', 'Session 1', 'Session 2', 'Session 3', 'Session 4', 'Session 5', 'Session 6'],
+                    labels: ['Start', 'Session 1', 'Session 2', 'Session 3', 'Session 4', 'Session 5', 'Session 6', 'Session 7'],
                     datasets: lineDatasets
                 },
                 options: {
